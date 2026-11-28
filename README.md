@@ -4,13 +4,13 @@
 **Asignatura:** Programación Integrativa de Componentes Web  
 **Unidad:** Unidad 2 · React (Segundo Parcial)  
 **Estudiante:** Liliana Elizabeth Averos Fonseca  
-**Docente:** Ing. C. P. M.  
+**Docente:** Ing. Paulo Cesar Galarza Sanchez.  
 
 ---
 
-## 📋 Descripción del Proyecto
+## Descripción del Proyecto
 
-Este repositorio contiene la implementación del **Laboratorio 1**, enfocado en la construcción de la interfaz de usuario de la **Encuesta de la clase** mediante React 19.3 y Vite, siguiendo estrictamente los principios de **Component-Driven Development (CDD)**, **composición con `children`**, **paso unidireccional de datos por `props`** y estándares de **accesibilidad web (WAI-ARIA)** según las secciones `02-08` a `03-07` del libro guía *React sin magia*.
+Este repositorio contiene la implementación del Laboratorio 1, enfocado en la construcción de la interfaz de usuario de la Encuesta de la clase mediante React 19.3 y Vite, siguiendo estrictamente los principios de Component-Driven Development (CDD), composición con `children`, paso unidireccional de datos por `props` y estándares de accesibilidad web (WAI-ARIA) según las secciones `02-08` a `03-07` del libro guía *React sin magia*.
 
 La aplicación presenta tres pantallas principales apiladas secuencialmente dentro de contenedores genéricos:
 1. **Registro (`RegisterForm`)**: Formulario para la captura de nombre, correo institucional y carrera del estudiante.
@@ -22,7 +22,7 @@ La aplicación presenta tres pantallas principales apiladas secuencialmente dent
 
 ---
 
-## 🚀 Cómo ejecutar el proyecto localmente
+## Cómo ejecutar el proyecto localmente
 
 ### Prerrequisitos
 - **Node.js**: versión 20 LTS o 22 LTS instalada.
@@ -54,7 +54,7 @@ La aplicación presenta tres pantallas principales apiladas secuencialmente dent
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 encuesta/
@@ -84,7 +84,7 @@ encuesta/
 
 ---
 
-## ♿ Semántica y Accesibilidad (WAI-ARIA)
+## Semántica y Accesibilidad (WAI-ARIA)
 
 1. **Estructura semántica:** Se emplean etiquetas estructurales nativas (`<header>`, `<main>`, `<section>`, `<article>`, `<fieldset>`, `<legend>`, `<footer>`).
 2. **Formularios accesibles:** Todos los controles (`<input>`, `<select>`, `<textarea>`) cuentan con una etiqueta `<label>` asociada inequívocamente mediante `htmlFor` e `id`.
@@ -96,18 +96,14 @@ encuesta/
 
 ---
 
-## 🤖 Declaración de Uso de Inteligencia Artificial
+## Declaración de Uso de Inteligencia Artificial
 
 De conformidad con las normas de integridad académica de la cátedra:
 
-- **Herramientas utilizadas:**
-  - **Google Gemini / Antigravity**: Empleado como asistente para la scaffold inicial del proyecto Vite, la redacción de la estructura de componentes basada en la especificación del Laboratorio 1 y la automatización de la verificación cruzada de la rúbrica.
-- **Qué se solicitó al asistente:**
-  - Creación del proyecto limpio con Vite eliminando artefactos innecesarios.
-  - Implementación modular de los 8 componentes en `src/components/` con nombres en PascalCase y `export default`.
-  - Configuración estricta de rutas de importación relativas con `./` y coincidencia exacta de mayúsculas/minúsculas para compatibilidad en sistemas Unix/Linux.
-- **Ajustes y validaciones manuales realizadas por el estudiante:**
-  - Verificación manual en DevTools (inspección de accesibilidad: Name y Description de los campos de correo y fieldsets).
-  - Eliminación de propiedades quemadas (`defaultValue`) en los formularios para garantizar campos interactivos limpios.
-  - Comprobación de que ningún componente interno importe o muta `questions.js`, asegurando que el flujo de datos sea 100% dependiente de `props`.
-  - Confirmación de 0 errores en consola durante la navegación y compilación con `npm run lint` y `npm run build`.
+- **Herramienta utilizada:** Google Gemini.
+- **Qué se solicitó:**
+  - Apoyo en la redacción y revisión ortográfica del archivo `README.md`.
+  - Lista de verificación final sobre el proyecto ya construido localmente para comprobar que la consola no mostrara errores ni avisos y que la estructura cumpliera los criterios solicitados.
+  - Guía con los comandos de Git para inicializar y subir el proyecto al repositorio remoto en GitHub (`main`).
+- **Trabajo y validación realizados por la estudiante:**
+  - Construcción completa de los componentes en `src/components/`, datos en `src/data/questions.js`, composición con `props` y `children` en `src/App.jsx`, e inspección manual de accesibilidad en DevTools (atributos `htmlFor`/`id`, `aria-describedby` y nombres accesibles).
