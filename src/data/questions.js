@@ -1,4 +1,4 @@
-export const questions = [
+const questions = [
   {
     id: 1,
     text: "¿Cuántas horas a la semana programas fuera de clase?",
@@ -29,3 +29,5 @@ export const questions = [
     options: [],
   },
 ];
+
+export default questions;

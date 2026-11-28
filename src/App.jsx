@@ -1,4 +1,4 @@
-import { questions } from "./data/questions.js";
+import questions from "./data/questions.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Panel from "./components/Panel.jsx";
