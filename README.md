@@ -31,7 +31,7 @@ La aplicación presenta tres pantallas principales apiladas secuencialmente dent
 ### Pasos de ejecución
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/lilianaelizabethaveros-ui/encuesta.git
+   git clone https://github.com/lilibylili/encuesta.git
    cd encuesta
    ```
 
