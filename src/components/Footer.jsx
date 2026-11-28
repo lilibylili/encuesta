@@ -1,6 +1,6 @@
 const Footer = () => (
   <footer>
-    <p>Liliana Elizabeth Averos Fonseca — Ingeniería en Tecnologías de la Información · ESPE</p>
+    <p>Liliana Elizabeth Averos Fonseca — Ingeniería en Tecnologías de la Información - ESPE</p>
   </footer>
 );
 
