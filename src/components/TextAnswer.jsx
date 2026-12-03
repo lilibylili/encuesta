@@ -1,9 +1,5 @@
-const TextAnswer = ({ questionId }) => {
+const TextAnswer = ({ questionId, onAnswer }) => {
   const textareaId = `question-${questionId}-text`;
-  const handleChange = (event) => {
-    console.log(questionId, event.target.value);
-  };
-
   return (
     <div className="text-answer">
       <label htmlFor={textareaId}>Tu respuesta</label>
@@ -11,7 +7,7 @@ const TextAnswer = ({ questionId }) => {
         id={textareaId}
         name={`question-${questionId}`}
         rows="3"
-        onChange={handleChange}
+        onChange={(event) => onAnswer(questionId, event.target.value)}
       />
     </div>
   );
