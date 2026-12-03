@@ -28,11 +28,11 @@ const App = () => {
     <div>
       <Header answered={answeredCount} total={questions.length} />
       <main>
-        <Panel id="register" title="Registro">
+        <Panel title="Registro">
           <RegisterForm />
         </Panel>
 
-        <Panel id="survey" title="Preguntas">
+        <Panel title="Preguntas">
           <QuestionCard question={questions[0]} number={1} total={questions.length}>
             <ChoiceOption
               questionId={questions[0].id}
@@ -92,7 +92,7 @@ const App = () => {
           </button>
         </Panel>
 
-        <Panel id="admin" title="Administración">
+        <Panel title="Administración">
           <AdminQuestionForm />
         </Panel>
       </main>

@@ -40,6 +40,12 @@ header p {
   font-size: 1rem;
 }
 
+header p[aria-live="polite"] {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
 main {
   display: flex;
   flex-direction: column;
@@ -134,8 +140,13 @@ button {
   transition: background-color 0.15s ease;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background-color: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .question-card {

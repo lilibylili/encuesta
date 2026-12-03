@@ -1,24 +1,33 @@
-# Laboratorio 1 · La Encuesta con componentes, props y children
+# Encuesta de la clase · Laboratorios 1 y 2 (React 19 + Vite)
 
 **Universidad de las Fuerzas Armadas ESPE**  
 **Asignatura:** Programación Integrativa de Componentes Web  
 **Unidad:** Unidad 2 · React (Segundo Parcial)  
 **Estudiante:** Liliana Elizabeth Averos Fonseca  
-**Docente:** Ing. Paulo Cesar Galarza Sanchez.  
+**Docente:** Ing. Paulo Cesar Galarza Sanchez  
 
 ---
 
 ## Descripción del Proyecto
 
-Este repositorio contiene la implementación del Laboratorio 1, enfocado en la construcción de la interfaz de usuario de la Encuesta de la clase mediante React 19.3 y Vite, siguiendo estrictamente los principios de Component-Driven Development (CDD), composición con `children`, paso unidireccional de datos por `props` y estándares de accesibilidad web (WAI-ARIA) según las secciones `02-08` a `03-07` del libro guía *React sin magia*.
+Este repositorio desarrolla de forma incremental la aplicación **Encuesta de la clase** con **React 19** y **Vite**, siguiendo los capítulos y secciones del libro guía *React sin magia*:
 
-La aplicación presenta tres pantallas principales apiladas secuencialmente dentro de contenedores genéricos:
-1. **Registro (`RegisterForm`)**: Formulario para la captura de nombre, correo institucional y carrera del estudiante.
-2. **Preguntas (`QuestionCard`)**: Presentación accesible de preguntas de selección única (`ChoiceOption`) y texto abierto (`TextAnswer`), desacopladas mediante la prop especial `children`.
-3. **Administración (`AdminQuestionForm`)**: Formulario estructurado para la adición de nuevas preguntas con título, tipo, opciones y obligatoriedad.
+- **Laboratorio 1 (`02-08` a `03-07`):** Descomposición en componentes puros en `src/components/`, datos en `src/data/questions.js`, paso unidireccional de datos por `props`, composición con `children` y accesibilidad semántica (WAI-ARIA).
+- **Laboratorio 2 — Avance 2 (`03-08` a `03-13`):** Interactividad con manejo de eventos (`onChange` y `onClick`), estado centralizado en su dueño (`App.jsx`) mediante `useState`, actualización inmutable con spread, flujo unidireccional de datos (`checked`, `value` y `onAnswer`), cálculo derivado del progreso anunciado con `aria-live="polite"` y reutilización real de `Panel` mediante `useId`.
+
+### Pantallas implementadas
+1. **Registro (`RegisterForm`)**: Formulario para la captura de nombre, correo institucional (con pista vinculada por `aria-describedby`) y carrera.
+2. **Preguntas (`QuestionCard`)**: Presentación accesible de preguntas de opción única (`ChoiceOption`) y texto abierto (`TextAnswer`) inyectadas como `children`, con inputs controlados y botón **«Borrar mis respuestas»** (deshabilitado cuando no hay respuestas registradas).
+3. **Administración (`AdminQuestionForm`)**: Formulario estructurado para el futuro registro de nuevas preguntas (título, tipo, opciones y obligatoriedad).
+
+### Funcionalidades incorporadas en el Laboratorio 2
+- **Eventos (`03-08`):** Cada `ChoiceOption` y `TextAnswer` notifica cambios mediante `onChange`; el botón `<button type="button">` **«Borrar mis respuestas»** reinicia el estado mediante `onClick` (pasando las referencias de los manejadores sin paréntesis en el JSX).
+- **Estado y dato derivado (`03-09`):** `answers` vive en `App.jsx` con `useState({})` y se actualiza sin mutar el objeto previo (`setAnswers((prev) => ({ ...prev, [questionId]: value }))`). El total de preguntas respondidas (`answeredCount`) se calcula en cada render a partir de `answers` (excluyendo respuestas vacías o solo espacios) y se muestra en `Header` dentro de `<p aria-live="polite">Respondiste N de 3 preguntas</p>`.
+- **Flujo unidireccional de datos (`03-10`):** El estado baja desde `App` por `props` (`checked` en `ChoiceOption`, `value` en `TextAnswer`, `answered` y `total` en `Header`) y los eventos suben con `onAnswer(questionId, value)`.
+- **Contenedor reutilizable (`03-11`):** `Panel` recibe únicamente `{ title, children }` y genera su propio identificador accesible único con `useId()`, vinculando cada `<section>` con su `<h2>` mediante `aria-labelledby`.
 
 > [!NOTE]
-> Siguiendo el alcance pedagógico del Laboratorio 1 (hasta la sesión 4 / sección `03-07`), la aplicación no maneja estado (`useState`), eventos (`onClick`/`onChange`), `useEffect`, `useId` ni `Array.map()`. Las opciones e instancias de componentes se declaran explícitamente en `App.jsx`.
+> Siguiendo el alcance pedagógico del Laboratorio 2 (secciones `03-08` a `03-13`), todavía no se emplean rutas (`react-router`), `Array.map()`, `useEffect` ni persistencia en `/admin`. Las tres preguntas y sus opciones se instancian explícitamente en `App.jsx` para mantener la consola libre de errores y avisos de `key`.
 
 ---
 
@@ -62,21 +71,21 @@ encuesta/
 ├── src/
 │   ├── components/
 │   │   ├── AdminQuestionForm.jsx   # Formulario accesible de administración de preguntas
-│   │   ├── ChoiceOption.jsx        # Opción tipo radio vinculada por htmlFor / id
+│   │   ├── ChoiceOption.jsx        # Radio button controlado (checked, onAnswer) con htmlFor / id
 │   │   ├── Footer.jsx              # Pie de página con créditos institucionales
-│   │   ├── Header.jsx              # Encabezado semántico con h1 y subtítulo
-│   │   ├── Panel.jsx               # Contenedor genérico reutilizable con children y aria-labelledby
+│   │   ├── Header.jsx              # Encabezado semántico con progreso (aria-live="polite")
+│   │   ├── Panel.jsx               # Contenedor reutilizable con useId, title y children
 │   │   ├── QuestionCard.jsx        # Tarjeta accesible (fieldset/legend) con children
 │   │   ├── RegisterForm.jsx        # Formulario de registro inicial con pista accesible
-│   │   └── TextAnswer.jsx          # Campo de texto libre (textarea) accesible
+│   │   └── TextAnswer.jsx          # Campo textarea controlado (value, onAnswer) accesible
 │   ├── data/
 │   │   └── questions.js            # Arreglo canónico inmutable con las 3 preguntas de prueba
-│   ├── App.jsx                     # Composición principal de las 3 pantallas mediante props y children
-│   ├── index.css                   # Estilos base limpios, tipografía legible y diseño responsive
+│   ├── App.jsx                     # Dueño único del estado answers y composición de las 3 pantallas
+│   ├── index.css                   # Estilos base limpios, accesibles y estado visual :disabled
 │   └── main.jsx                    # Punto de entrada de React con StrictMode y createRoot
 ├── .gitignore
 ├── .oxlintrc.json
-├── index.html                      # HTML5 con lang="es" y title semántico
+├── index.html                      # HTML5 con lang="es", favicon vacío y title semántico
 ├── package.json
 ├── README.md
 └── vite.config.js
@@ -86,13 +95,13 @@ encuesta/
 
 ## Semántica y Accesibilidad (WAI-ARIA)
 
-1. **Estructura semántica:** Se emplean etiquetas estructurales nativas (`<header>`, `<main>`, `<section>`, `<article>`, `<fieldset>`, `<legend>`, `<footer>`).
+1. **Estructura semántica:** Se emplean etiquetas estructurales nativas (`<header>`, `<main>`, `<section>`, `<fieldset>`, `<legend>`, `<footer>`).
 2. **Formularios accesibles:** Todos los controles (`<input>`, `<select>`, `<textarea>`) cuentan con una etiqueta `<label>` asociada inequívocamente mediante `htmlFor` e `id`.
-3. **Pistas contextuales (`aria-describedby`):**
-   - El campo de correo institucional (`#register-email`) está asociado con su instrucción descriptiva (`#email-hint`).
-   - Cada tarjeta de pregunta (`fieldset.question-card`) está asociada con su indicador de progreso (`#question-${id}-progress`).
-4. **Nombre accesible de preguntas:** Cada `<fieldset>` deriva su nombre accesible directamente del `<legend>`, incluyendo el asterisco (` *`) para preguntas obligatorias mediante renderizado condicional con operador ternario.
-5. **Consola limpia:** 0 errores y 0 advertencias de claves (`key`), ya que las instancias se componen explícitamente sin transformaciones `Array.map()`.
+3. **Regiones dinámicas y descripciones (`aria-live`, `aria-describedby`, `aria-labelledby`):**
+   - El encabezado anuncia de forma accesible el progreso mediante `aria-live="polite"`.
+   - Cada `<section className="panel">` obtiene un nombre accesible único mediante `useId()` y `aria-labelledby`.
+   - El campo de correo institucional (`#register-email`) está vinculado a su instrucción (`#email-hint`), y cada `<fieldset className="question-card">` a su contador de pregunta (`#question-${id}-progress`).
+4. **Consola limpia:** 0 errores y 0 advertencias al ejecutar `npm run dev`, `npm run lint` y `npm run build`.
 
 ---
 
@@ -102,8 +111,8 @@ De conformidad con las normas de integridad académica de la cátedra:
 
 - **Herramienta utilizada:** Google Gemini.
 - **Qué se solicitó:**
-  - Apoyo en la redacción y revisión ortográfica del archivo `README.md`.
-  - Lista de verificación final sobre el proyecto ya construido localmente para comprobar que la consola no mostrara errores ni avisos y que la estructura cumpliera los criterios solicitados.
-  - Guía con los comandos de Git para inicializar y subir el proyecto al repositorio remoto en GitHub (`main`).
+  - Apoyo para revisar la alineación de los cambios con la rúbrica oficial de Moodle.
+  - Revisión de redacción y ortografía del archivo `README.md`.
+  - Lista de verificación final (lint, build, consola y accesibilidad) antes de subir los commits a GitHub.
 - **Trabajo y validación realizados por la estudiante:**
-  - Construcción completa de los componentes en `src/components/`, datos en `src/data/questions.js`, composición con `props` y `children` en `src/App.jsx`, e inspección manual de accesibilidad en DevTools (atributos `htmlFor`/`id`, `aria-describedby` y nombres accesibles).
+  - Implementación y pruebas de los eventos (`onChange`, `onClick`), estado `answers` en `App.jsx`, flujo unidireccional de `props`, `Panel` reutilizable con `useId` e inspección en DevTools (Elements, Accessibility y React Developer Tools).
