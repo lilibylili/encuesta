@@ -1,4 +1,4 @@
-const TextAnswer = ({ questionId, onAnswer }) => {
+const TextAnswer = ({ questionId, value, onAnswer }) => {
   const textareaId = `question-${questionId}-text`;
   return (
     <div className="text-answer">
@@ -7,6 +7,7 @@ const TextAnswer = ({ questionId, onAnswer }) => {
         id={textareaId}
         name={`question-${questionId}`}
         rows="3"
+        value={value}
         onChange={(event) => onAnswer(questionId, event.target.value)}
       />
     </div>
